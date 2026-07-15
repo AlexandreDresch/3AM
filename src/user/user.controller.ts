@@ -1,4 +1,12 @@
-import { Body, Controller, Delete, Get, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  ParseIntPipe,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserService } from './user.service';
@@ -12,8 +20,8 @@ export class UserController {
     return this.userService.getUsers();
   }
 
-  @Get(':id')
-  getUserById(@Body('id') id: string) {
+  @Get('/me')
+  getMe(@Body('id', ParseIntPipe) id: number) {
     return this.userService.getUserById(id);
   }
 
@@ -23,12 +31,15 @@ export class UserController {
   }
 
   @Put(':id')
-  updateUser(@Body('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+  updateUser(
+    @Body('id', ParseIntPipe) id: number,
+    @Body() updateUserDto: UpdateUserDto,
+  ) {
     return this.userService.updateUser(id, updateUserDto);
   }
 
   @Delete(':id')
-  deleteUser(@Body('id') id: string) {
+  deleteUser(@Body('id', ParseIntPipe) id: number) {
     return this.userService.deleteUser(id);
   }
 }

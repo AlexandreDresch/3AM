@@ -8,7 +8,7 @@ export class UserService {
     return 'This action returns all users';
   }
 
-  getUserById(id: string) {
+  getUserById(id: number) {
     return `This action returns user with ID: ${id}`;
   }
 
@@ -19,14 +19,14 @@ export class UserService {
     };
   }
 
-  updateUser(id: string, updateUserDto: UpdateUserDto) {
+  updateUser(id: number, updateUserDto: UpdateUserDto) {
     return {
       data: updateUserDto,
       message: `User with ID: ${id} updated successfully`,
     };
   }
 
-  deleteUser(id: string) {
+  deleteUser(id: number) {
     return `This action deletes user with ID: ${id}`;
   }
 }
