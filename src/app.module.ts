@@ -1,12 +1,20 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { UserModule } from './user/user.module';
-import { ApiKeyMiddleware } from './midleware/api-key.middleware';
-import { UserController } from './user/user.controller';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { UserModule } from './user/user.module.js';
+import { ApiKeyMiddleware } from './midleware/api-key.middleware.js';
+import { UserController } from './user/user.controller.js';
+import { ArcjetModule, shield } from '@arcjet/nest';
 
 @Module({
-  imports: [UserModule],
+  imports: [
+    UserModule,
+    ArcjetModule.forRoot({
+      isGlobal: true,
+      key: process.env.ARCJET_KEY!,
+      rules: [shield({ mode: 'LIVE' })],
+    }),
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

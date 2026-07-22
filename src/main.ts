@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { TransformInterceptor } from './utils/transform.interceptor';
+import { AppModule } from './app.module.js';
+import { TransformInterceptor } from './utils/transform.interceptor.js';
 import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
