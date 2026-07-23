@@ -4,7 +4,7 @@ import { AppService } from './app.service.js';
 import { UserModule } from './user/user.module.js';
 import { ApiKeyMiddleware } from './midleware/api-key.middleware.js';
 import { UserController } from './user/user.controller.js';
-import { ArcjetModule, shield } from '@arcjet/nest';
+import { ArcjetModule, fixedWindow, shield } from '@arcjet/nest';
 
 @Module({
   imports: [
@@ -12,7 +12,10 @@ import { ArcjetModule, shield } from '@arcjet/nest';
     ArcjetModule.forRoot({
       isGlobal: true,
       key: process.env.ARCJET_KEY!,
-      rules: [shield({ mode: 'LIVE' })],
+      rules: [
+        shield({ mode: 'LIVE' }),
+        fixedWindow({ mode: 'LIVE', window: '60s', max: 10 }),
+      ],
     }),
   ],
   controllers: [AppController],
